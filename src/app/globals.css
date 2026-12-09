@@ -30,3 +30,5 @@ body { background: var(--bg); color: var(--fg); font-family: var(--font-manrope)
 .scroll-cue { animation: cue 2s ease-in-out infinite; }
 @keyframes cue { 0%,100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(8px); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .marquee, .scroll-cue { animation: none; } }
+
+@media (pointer: fine) { html.cursor-none-desktop, html.cursor-none-desktop * { cursor: none !important; } }

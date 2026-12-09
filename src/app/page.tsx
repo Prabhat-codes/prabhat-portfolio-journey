@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { getContent } from "@/lib/data";
+import QuickView from "@/components/QuickView";
+import Extras from "@/components/Extras";
 import { Reveal } from "@/components/motion";
 import { BigStat, CursorBlob, Journey, ScrollHue, StackCard, WordReveal, type Stop } from "@/components/scrolly";
 import Shelf from "@/components/Shelf";
+import { Cursor, Preloader } from "@/components/Cinema";
 
 export const revalidate = 60;
 
@@ -22,6 +25,10 @@ export default async function Home() {
 
   return (
     <main className="relative overflow-x-clip">
+      <QuickView position="bottom-left" name={c.name} avatar={c.avatar} headline={c.headline} heroStats={c.heroStats} email={c.email} resumeUrl={c.resumeUrl} links={c.links} openTo={c.openTo} location={c.location} />
+      <Extras email={c.email} />
+      <Preloader />
+      <Cursor />
       <ScrollHue />
 
       {/* nav */}

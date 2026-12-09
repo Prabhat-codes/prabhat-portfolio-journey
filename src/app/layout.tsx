@@ -6,6 +6,7 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["nor
 const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://prabhat-portfolio-journey.vercel.app"),
   title: "Prabhat Namdharani · From code to customers",
   description: "The story of an engineer becoming a product manager. Wells Fargo → XLRI → what's next.",
 };
