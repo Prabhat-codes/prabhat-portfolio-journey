@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@import "./core.css";
+
+:root {
+  --bg: #0c0a14;
+  --fg: #f6f3ff;
+  --muted: #a49fb6;
+  --accent: #ff7a45;
+  --pink: #ff4f8b;
+  --card: #17131f;
+  --line: #2a2436;
+  --font-display: var(--font-instrument), Georgia, serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+}
+
+html { color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-manrope), system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--pink); color: #fff; }
+.font-serif-i { font-family: var(--font-instrument), Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.font-serif { font-family: var(--font-instrument), Georgia, serif; font-weight: 400; }
+.grad-text { background: linear-gradient(90deg, #ff7a45, #ff4f8b 50%, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.marquee { display: flex; width: max-content; animation: mq 40s linear infinite; }
+.marquee.rev { animation-direction: reverse; }
+@keyframes mq { to { transform: translateX(-50%); } }
+.noise::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .12; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.scroll-cue { animation: cue 2s ease-in-out infinite; }
+@keyframes cue { 0%,100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(8px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .marquee, .scroll-cue { animation: none; } }
