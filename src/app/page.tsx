@@ -48,21 +48,21 @@ export default async function Home() {
       <section className="noise relative flex min-h-[100svh] items-center justify-center overflow-hidden px-5">
         <CursorBlob />
         <div className="relative z-10 mx-auto max-w-6xl text-center">
-          <Reveal>
+          <div className="hero-in" style={{ ["--d" as string]: "0s" }}>
             <p className="text-xs uppercase tracking-[0.35em] text-white/60">A story in seven stops</p>
-          </Reveal>
-          <Reveal delay={0.1}>
+          </div>
+          <div className="hero-in" style={{ ["--d" as string]: "0.1s" }}>
             <h1 className="mt-6 text-[15vw] font-extrabold leading-[0.85] tracking-[-0.05em] md:text-[11vw]">
               From <span className="font-serif-i font-normal">code</span>
               <br />
               to <span className="font-serif-i grad-text font-normal">customers</span>.
             </h1>
-          </Reveal>
-          <Reveal delay={0.25}>
+          </div>
+          <div className="hero-in" style={{ ["--d" as string]: "0.25s" }}>
             <p className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
               I&apos;m {c.name}. I spent two years writing the code. Now I want to decide what gets written.
             </p>
-          </Reveal>
+          </div>
         </div>
         <div className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.3em] text-white/50">
           Scroll

@@ -10,14 +10,15 @@ export function Preloader() {
   useEffect(() => {
     if (sessionStorage.getItem("seen-intro")) return;
     setShow(true);
-    sessionStorage.setItem("seen-intro", "1");
     let v = 0;
+    const finish = () => { sessionStorage.setItem("seen-intro", "1"); setShow(false); };
     const id = setInterval(() => {
       v = Math.min(100, v + Math.ceil(Math.random() * 9));
       setN(v);
-      if (v >= 100) { clearInterval(id); setTimeout(() => setShow(false), 350); }
+      if (v >= 100) { clearInterval(id); setTimeout(finish, 350); }
     }, 55);
-    return () => clearInterval(id);
+    const safety = setTimeout(finish, 4500); // never trap the visitor behind the loader
+    return () => { clearInterval(id); clearTimeout(safety); };
   }, []);
   const words = ["Engineer", "Builder", "Storyteller", "Product Manager"];
   return (
