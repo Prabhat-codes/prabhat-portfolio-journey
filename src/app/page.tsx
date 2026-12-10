@@ -6,6 +6,7 @@ import AskBot from "@/components/AskBot";
 import { Reveal } from "@/components/motion";
 import { BigStat, CursorBlob, Journey, ScrollHue, StackCard, WordReveal, type Stop } from "@/components/scrolly";
 import Shelf from "@/components/Shelf";
+import Icon from "@/components/Icon";
 import { Cursor, Preloader } from "@/components/Cinema";
 
 export const revalidate = 60;
@@ -14,14 +15,14 @@ export default async function Home() {
   const c = await getContent();
 
   const stops: Stop[] = [
-    { year: "2017", place: "Mumbai", title: "Rank 2 in the class", body: "96.2% in ICSE at Ryan International, plus a taekwondo black belt and a lot of table tennis.", color: "#3b2a6b", emoji: "🎒" },
-    { year: "2019", place: "MIT Manipal", title: "Computer Science, and a writing habit", body: "A 9.06 CGPA in CSE, and 50+ tech articles with 100K+ views on the side.", color: "#6b2a4f", emoji: "💻" },
-    { year: "2021", place: "IAESTE India", title: "Leading a national team", body: "As National Secretary I led India's delegation among 80+ countries and secured 250 international positions.", color: "#7a3a1f", emoji: "🌍" },
-    { year: "2023", place: "Wells Fargo", title: "Shipping at bank scale", body: "Software engineer on platforms behind 68M customer data syncs, working with 40+ stakeholders on two continents.", color: "#1f4a6b", emoji: "🏦" },
-    { year: "2024", place: "Wells Fargo", title: "Fast-tracked", body: "Promoted in a year, won two Spotlight Awards, and found myself drawing wireframes more than writing code.", color: "#1f6b56", emoji: "🚀" },
-    { year: "2025", place: "XLRI Jamshedpur", title: "The business side", body: "99.97 percentile in XAT, then a founder's office stint writing AI roadmaps at FlaskAI.", color: "#5a1f6b", emoji: "🎓" },
-    { year: "2026", place: "Pidilite · MAXI", title: "Brands, insights, builds", body: "Summer intern at Pidilite, analytics lead at MAXI, and websites for a card game and a 3D campus.", color: "#6b4a1f", emoji: "🧪" },
-    { year: "2027", place: "Your company?", title: "The next chapter", body: "Looking for a product team that wants a PM who can talk to engineers, customers and the P&L.", color: "#b03a5b", emoji: "✨" },
+    { year: "2019", place: "MIT Manipal", title: "Computer science, and a writing habit", body: "Learned to code, and wrote tech articles that 100K+ people read.", color: "#6b2a4f", icon: "laptop" },
+    { year: "2021", place: "IAESTE India", title: "Leading a national team", body: "National Secretary. Represented India among 80+ countries.", color: "#7a3a1f", icon: "globe" },
+    { year: "2023", place: "Wells Fargo", title: "Shipping at bank scale", body: "Interned twice, got the offer, then was promoted on the fast track within a year.", color: "#1f4a6b", icon: "bank" },
+    { year: "2025", place: "FlaskAI", title: "Deciding what to build", body: "Founder's office at an AI startup: turning user feedback into the product plan.", color: "#1f6b56", icon: "bolt" },
+    { year: "2025", place: "XLRI Jamshedpur", title: "The business side", body: "99.97 percentile in XAT. Information Systems and Marketing.", color: "#5a1f6b", icon: "grad" },
+    { year: "2026", place: "Pidilite", title: "My first marketing job", body: "A summer on brand and growth for a floor-cleaner brand.", color: "#6b4a1f", icon: "drop" },
+    { year: "2026", place: "MAXI", title: "Research at scale", body: "Led a 15-person team researching for 7+ companies at MAXI Fair.", color: "#4a1f6b", icon: "chart" },
+    { year: "2027", place: "Your company?", title: "The next chapter", body: "A product team that wants a PM who speaks engineering, customers and P&L.", color: "#b03a5b", icon: "sparkle" },
   ];
 
   return (
@@ -51,7 +52,7 @@ export default async function Home() {
         <CursorBlob />
         <div className="relative z-10 mx-auto max-w-6xl text-center">
           <div className="hero-in" style={{ ["--d" as string]: "0s" }}>
-            <p className="text-xs uppercase tracking-[0.35em] text-white/60">A story in seven stops</p>
+            <p className="text-xs uppercase tracking-[0.35em] text-white/60">A story in eight stops</p>
           </div>
           <div className="hero-in" style={{ ["--d" as string]: "0.1s" }}>
             <h1 className="mt-6 text-[15vw] font-extrabold leading-[0.85] tracking-[-0.05em] md:text-[11vw]">
@@ -147,36 +148,6 @@ export default async function Home() {
         ))}
       </section>
 
-      {/* experience list */}
-      <section className="mx-auto max-w-6xl px-5 py-[14vh] md:px-10">
-        <Reveal>
-          <h2 className="text-6xl font-extrabold leading-[0.9] tracking-[-0.04em] md:text-8xl">
-            Where I&apos;ve <span className="font-serif-i font-normal">worked</span>
-          </h2>
-        </Reveal>
-        <div className="mt-14 divide-y divide-white/10 border-y border-white/10">
-          {c.experience.map((r) => (
-            <Reveal key={r.company + r.title}>
-              <details className="group py-7 [&_summary::-webkit-details-marker]:hidden">
-                <summary className="flex cursor-pointer list-none flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                  <span className="text-3xl font-bold tracking-tight transition group-hover:translate-x-2 md:text-5xl">{r.company}</span>
-                  <span className="flex items-center gap-4 text-sm text-white/55">
-                    {r.title} · {r.period}
-                    <span className="grid h-8 w-8 place-items-center rounded-full border border-white/20 transition group-open:rotate-45">+</span>
-                  </span>
-                </summary>
-                <div className="mt-6 grid gap-6 md:grid-cols-[1fr_1.3fr]">
-                  <p className="font-serif-i text-2xl leading-snug text-white/85">{r.summary}</p>
-                  <ul className="space-y-2.5 text-[15px] text-white/70">
-                    {r.highlights.map((h) => <li key={h} className="flex gap-3"><span className="text-[var(--accent)]">→</span>{h}</li>)}
-                  </ul>
-                </div>
-              </details>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       {/* builds marquee + grid */}
       <section className="py-[10vh]">
         <div className="mx-auto max-w-6xl px-5 md:px-10">
@@ -258,11 +229,11 @@ export default async function Home() {
       {/* life */}
       <section className="mx-auto max-w-6xl px-5 py-[12vh] md:px-10">
         <WordReveal text={c.about[2]} className="text-3xl font-semibold leading-[1.25] tracking-tight md:text-5xl" />
-        <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-3">
+        <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-4">
           {c.life.map((l, i) => (
             <Reveal key={l.title} delay={(i % 3) * 0.06}>
               <div className="group h-full rounded-3xl border border-white/10 p-6 transition hover:bg-white/[0.04]">
-                <span className="inline-block text-4xl transition group-hover:scale-125 group-hover:rotate-6">{l.emoji}</span>
+                <span className="inline-grid h-12 w-12 place-items-center rounded-2xl bg-white/[0.06] text-[var(--accent)] transition group-hover:scale-110 group-hover:rotate-6"><Icon name={l.icon} size={26} /></span>
                 <p className="mt-4 font-semibold">{l.title}</p>
                 <p className="mt-1 text-sm text-white/55">{l.detail}</p>
               </div>

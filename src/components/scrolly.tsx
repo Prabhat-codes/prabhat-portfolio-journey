@@ -2,6 +2,7 @@
 
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import Icon from "@/components/Icon";
 
 /* ── Words light up as you scroll ─────────────────────── */
 function Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
@@ -26,10 +27,93 @@ export function WordReveal({ text, className }: { text: string; className?: stri
   );
 }
 
-/* ── Horizontal journey (pinned on desktop) ───────────── */
-export type Stop = { year: string; place: string; title: string; body: string; color: string; emoji: string };
+/* ── Phone vs laptop ─────────────────────────────────── */
+function useIsDesktop() {
+  const [desk, setDesk] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const on = () => setDesk(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return desk;
+}
+
+/* ── Journey: pinned sideways scroll on laptop, swipeable row on phone ── */
+export type Stop = { year: string; place: string; title: string; body: string; color: string; icon: string };
+
+function StopCard({ s, i }: { s: Stop; i: number }) {
+  return (
+    <article
+      className="relative flex h-[440px] w-[80vw] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[28px] p-7 sm:w-[400px] md:h-[60vh] md:min-h-[420px] md:w-[460px] md:p-10"
+      style={{ background: `linear-gradient(160deg, ${s.color}, #120f1d 78%)` }}
+    >
+      <div className="flex items-start justify-between">
+        <span className="font-mono text-xs uppercase tracking-[0.2em] text-white/60">Stop {String(i + 1).padStart(2, "0")}</span>
+        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/10 text-white ring-1 ring-white/15 md:h-16 md:w-16">
+          <Icon name={s.icon} size={30} />
+        </span>
+      </div>
+      <div>
+        <p className="font-serif-i text-6xl leading-none text-white/90 md:text-8xl">{s.year}</p>
+        <p className="mt-4 text-xs uppercase tracking-[0.2em] text-white/60">{s.place}</p>
+        <h3 className="mt-2 text-2xl font-semibold leading-tight md:text-3xl">{s.title}</h3>
+        <p className="mt-3 text-[15px] leading-relaxed text-white/70">{s.body}</p>
+      </div>
+    </article>
+  );
+}
 
 export function Journey({ stops }: { stops: Stop[] }) {
+  const desk = useIsDesktop();
+  return desk ? <JourneyPinned stops={stops} /> : <JourneySwipe stops={stops} />;
+}
+
+function JourneySwipe({ stops }: { stops: Stop[] }) {
+  const row = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const onScroll = () => {
+    const el = row.current;
+    if (!el) return;
+    const card = el.firstElementChild as HTMLElement | null;
+    const w = card ? card.offsetWidth + 16 : el.clientWidth;
+    setActive(Math.min(stops.length - 1, Math.round(el.scrollLeft / w)));
+  };
+  const go = (i: number) => {
+    const el = row.current;
+    const card = el?.children[i] as HTMLElement | undefined;
+    if (el && card) el.scrollTo({ left: card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2, behavior: "smooth" });
+  };
+  return (
+    <section className="py-16">
+      <div className="mb-6 flex items-end justify-between px-5">
+        <h2 className="font-serif-i text-5xl leading-none">The route so far</h2>
+        <p className="text-xs uppercase tracking-[0.2em] text-white/50">Swipe →</p>
+      </div>
+      <div
+        ref={row}
+        onScroll={onScroll}
+        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2"
+        style={{ scrollPaddingInline: "20px" }}
+      >
+        {stops.map((s, i) => <StopCard key={s.year + s.place} s={s} i={i} />)}
+      </div>
+      <div className="mt-5 flex justify-center gap-2" role="tablist" aria-label="Journey stops">
+        {stops.map((s, i) => (
+          <button
+            key={s.place}
+            onClick={() => go(i)}
+            aria-label={`Go to ${s.year} ${s.place}`}
+            className={`h-2 rounded-full transition-all ${i === active ? "w-6 bg-[var(--accent)]" : "w-2 bg-white/25"}`}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function JourneyPinned({ stops }: { stops: Stop[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [dist, setDist] = useState(0);
@@ -50,29 +134,12 @@ export function Journey({ stops }: { stops: Stop[] }) {
   return (
     <div ref={ref} className="relative" style={{ height: `calc(100vh + ${dist}px)` }}>
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
-        <div className="mx-auto mb-8 flex w-full max-w-7xl items-end justify-between px-5 md:mb-12 md:px-10">
-          <h2 className="font-serif-i text-5xl leading-none md:text-7xl">The route so far</h2>
-          <p className="hidden max-w-xs text-sm text-white/50 md:block">Keep scrolling. Each stop changed what I wanted to build next.</p>
+        <div className="mx-auto mb-12 flex w-full max-w-7xl items-end justify-between px-10">
+          <h2 className="font-serif-i text-7xl leading-none">The route so far</h2>
+          <p className="max-w-xs text-sm text-white/50">Keep scrolling. Each stop changed what I wanted to build next.</p>
         </div>
-        <motion.div ref={track} style={{ x }} className="flex gap-5 pl-5 pr-[20vw] md:gap-8 md:pl-10">
-          {stops.map((s, i) => (
-            <article
-              key={s.year + s.place}
-              className="relative flex h-[58vh] min-h-[420px] w-[82vw] shrink-0 flex-col justify-between overflow-hidden rounded-[28px] p-7 sm:w-[420px] md:h-[60vh] md:w-[480px] md:p-10"
-              style={{ background: `linear-gradient(160deg, ${s.color}, #120f1d 78%)` }}
-            >
-              <div className="flex items-start justify-between">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-white/60">Stop {String(i + 1).padStart(2, "0")}</span>
-                <span className="text-4xl md:text-5xl">{s.emoji}</span>
-              </div>
-              <div>
-                <p className="font-serif-i text-7xl leading-none text-white/90 md:text-8xl">{s.year}</p>
-                <p className="mt-4 text-xs uppercase tracking-[0.2em] text-white/60">{s.place}</p>
-                <h3 className="mt-2 text-2xl font-semibold leading-tight md:text-3xl">{s.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-white/70">{s.body}</p>
-              </div>
-            </article>
-          ))}
+        <motion.div ref={track} style={{ x }} className="flex gap-8 pl-10 pr-[20vw]">
+          {stops.map((s, i) => <StopCard key={s.year + s.place} s={s} i={i} />)}
         </motion.div>
         <div className="mx-auto mt-10 h-[2px] w-[min(90%,1100px)] overflow-hidden rounded bg-white/10">
           <motion.div style={{ width: bar }} className="h-full bg-gradient-to-r from-[#ff7a45] to-[#ff4f8b]" />
@@ -82,15 +149,19 @@ export function Journey({ stops }: { stops: Stop[] }) {
   );
 }
 
-/* ── Stacking sticky cards ────────────────────────────── */
+/* ── Stacking sticky cards (laptop only; plain list on phone) ── */
 export function StackCard({ children, index, total }: { children: ReactNode; index: number; total: number }) {
+  const desk = useIsDesktop();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1 - (total - index) * 0.04]);
   const dim = useTransform(scrollYProgress, [0, 1], [0, 0.5]);
+  if (!desk) {
+    return <div ref={ref} className="px-4 py-3">{children}</div>;
+  }
   return (
     <div ref={ref} className="sticky h-[100svh]" style={{ top: 0 }}>
-      <div className="flex h-full items-center justify-center px-4 md:px-10" style={{ paddingTop: `${index * 18}px` }}>
+      <div className="flex h-full items-center justify-center px-10" style={{ paddingTop: `${index * 18}px` }}>
         <motion.div style={{ scale }} className="relative w-full max-w-6xl origin-top">
           {children}
           <motion.div style={{ opacity: dim }} className="pointer-events-none absolute inset-0 rounded-[32px] bg-black" />

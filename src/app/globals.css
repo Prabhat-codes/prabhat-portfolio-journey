@@ -39,3 +39,6 @@ body { background: var(--bg); color: var(--fg); font-family: var(--font-manrope)
 .word-in { display: inline-block; animation: wordIn .9s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--d, 0s); }
 @keyframes wordIn { from { transform: translateY(110%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .hero-in, .word-in { animation: none; } }
+
+.no-scrollbar{scrollbar-width:none}
+.no-scrollbar::-webkit-scrollbar{display:none}
