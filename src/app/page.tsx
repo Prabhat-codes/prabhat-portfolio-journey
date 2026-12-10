@@ -7,6 +7,7 @@ import { Reveal } from "@/components/motion";
 import { BigStat, CursorBlob, Journey, ScrollHue, StackCard, WordReveal, type Stop } from "@/components/scrolly";
 import Shelf from "@/components/Shelf";
 import Icon from "@/components/Icon";
+import BuildPopup from "@/components/BuildPopup";
 import { Cursor, Preloader } from "@/components/Cinema";
 
 export const revalidate = 60;
@@ -172,22 +173,29 @@ export default async function Home() {
         <div className="mx-auto mt-14 grid max-w-6xl gap-4 px-5 sm:grid-cols-2 md:px-10 lg:grid-cols-3">
           {c.builds.map((b, i) => (
             <Reveal key={b.name} delay={(i % 3) * 0.06}>
-              <a
-                href={b.href || undefined}
-                target={b.href ? "_blank" : undefined}
-                rel="noreferrer"
-                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition hover:-translate-y-1 hover:border-white/25"
-              >
+              <BuildPopup build={b} className="h-full">
+              <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition hover:-translate-y-1 hover:border-white/25">
+                {b.image ? (
+                  <div className="aspect-[16/9] overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={b.image} alt={`Screenshot of ${b.name}`} loading="lazy" className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105" />
+                  </div>
+                ) : (
+                  <div className="grid aspect-[16/9] place-items-center bg-gradient-to-br from-[#2b1747] to-[#120e1c] text-[var(--accent)]"><Icon name="lock" size={36} /></div>
+                )}
+                <div className="flex flex-1 flex-col p-6">
                 <div className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#ff7a45] to-[#ff4f8b] transition-transform duration-500 group-hover:scale-x-100" />
                 <div className="flex items-center justify-between text-xs text-white/45">
                   <span className="uppercase tracking-[0.18em]">{b.category}</span>
-                  <span>{b.href ? "Live ↗" : "Private"}</span>
+                  <span>{b.href ? "Open +" : "Private"}</span>
                 </div>
-                <h3 className="mt-8 text-2xl font-bold">{b.name}</h3>
+                <h3 className="mt-4 text-2xl font-bold">{b.name}</h3>
                 <p className="font-serif-i mt-1 text-lg text-[var(--accent)]">{b.tagline}</p>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-white/60">{b.description}</p>
                 <p className="mt-5 text-xs text-white/40">{b.stack.join(" · ")}</p>
-              </a>
+                </div>
+              </div>
+              </BuildPopup>
             </Reveal>
           ))}
         </div>

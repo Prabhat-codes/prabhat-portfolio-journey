@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import Tracker from "@/components/Tracker";
 
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument" });
 const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
@@ -16,7 +19,12 @@ export const viewport: Viewport = { themeColor: "#0c0a14" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Tracker />
+        <Analytics />
+        <SpeedInsights />
+      </body>
     </html>
   );
 }
