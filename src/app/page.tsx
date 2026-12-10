@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
+import JsonLd from "@/components/JsonLd";
 import Extras from "@/components/Extras";
 import AskBot from "@/components/AskBot";
 import { Reveal } from "@/components/motion";
@@ -8,6 +9,7 @@ import { BigStat, CursorBlob, Journey, ScrollHue, StackCard, WordReveal, type St
 import Shelf from "@/components/Shelf";
 import Icon from "@/components/Icon";
 import BuildPopup from "@/components/BuildPopup";
+import { GreyscaleLab, Notebook, RoadmapGame } from "@/components/Lab";
 import { Cursor, Preloader } from "@/components/Cinema";
 
 export const revalidate = 60;
@@ -28,6 +30,7 @@ export default async function Home() {
 
   return (
     <main className="relative overflow-x-clip">
+      <JsonLd content={c} />
       <QuickView position="bottom-left" name={c.name} avatar={c.avatar} headline={c.headline} heroStats={c.heroStats} email={c.email} resumeUrl={c.resumeUrl} links={c.links} openTo={c.openTo} location={c.location} />
       <Extras email={c.email} />
       <AskBot content={c} />
@@ -105,6 +108,8 @@ export default async function Home() {
         <WordReveal text={c.about[1]} className="text-3xl font-semibold leading-[1.25] tracking-tight md:text-5xl" />
       </section>
 
+      <Notebook />
+
       {/* case studies stacked */}
       <section id="work" className="relative">
         <div className="mx-auto max-w-6xl px-5 pb-10 pt-[10vh] md:px-10">
@@ -148,6 +153,8 @@ export default async function Home() {
           </StackCard>
         ))}
       </section>
+
+      <GreyscaleLab />
 
       {/* builds marquee + grid */}
       <section className="py-[10vh]">
@@ -200,6 +207,8 @@ export default async function Home() {
           ))}
         </div>
       </section>
+
+      <RoadmapGame />
 
       {/* leadership */}
       <section className="mx-auto max-w-6xl px-5 py-[12vh] md:px-10">

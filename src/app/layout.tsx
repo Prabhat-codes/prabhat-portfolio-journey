@@ -10,6 +10,7 @@ const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://prabhat-portfolio-journey.vercel.app"),
+  alternates: { types: { "text/markdown": "/prabhat.md" } },
   title: "Prabhat Namdharani · From code to customers",
   description: "The story of an engineer becoming a product manager. Wells Fargo → XLRI → what's next.",
 };
