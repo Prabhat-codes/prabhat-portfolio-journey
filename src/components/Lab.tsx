@@ -8,6 +8,7 @@
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
 import { track } from "@vercel/analytics";
+import ShareScore from "./ShareScore";
 
 /* ── Notebook ─────────────────────────────────────────── */
 // Hand-drawn strokes for X, L, R, I. Each path draws in as you scroll.
@@ -238,6 +239,7 @@ export function RoadmapGame() {
             <button onClick={() => { setDone(false); setPicked([]); }} className="rounded-full border border-white/25 px-5 py-2.5 text-sm transition hover:bg-white/10">
               Play again
             </button>
+            <ShareScore game="roadmap" anchor="game" text={`I scored ${score}/${best} planning Prabhat's sprint. Your turn as PM:`} />
           </>
         )}
       </div>
@@ -337,8 +339,9 @@ export function NorthStarGame() {
               <p className="mx-auto mt-4 max-w-md text-lg text-white/75">
                 {score === STARS.length ? "We'd agree in every roadmap review. Let's talk." : score >= 2 ? "Good instincts. The ones we disagree on make the best conversations." : "Different calls from mine. Tell me why over coffee."}
               </p>
-              <div className="mt-6 flex justify-center gap-3">
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <button type="button" onClick={restart} className="rounded-full border border-white/20 px-5 py-2.5 text-sm transition hover:border-white">Play again</button>
+                <ShareScore game="north-star" anchor="north-star" text={`I picked the same north star as Prabhat for ${score} of ${STARS.length} products. Can you beat that?`} />
                 <a href="#contact" className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black transition hover:scale-105">Argue with me</a>
               </div>
             </motion.div>

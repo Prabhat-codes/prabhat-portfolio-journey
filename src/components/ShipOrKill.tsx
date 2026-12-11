@@ -4,6 +4,7 @@
 import { AnimatePresence, motion, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import { useState } from "react";
 import { track } from "@vercel/analytics";
+import ShareScore from "./ShareScore";
 
 type Card = { title: string; stat: string; detail: string; ship: boolean; why: string };
 const CARDS: Card[] = [
@@ -82,8 +83,9 @@ export default function ShipOrKill() {
             <motion.div key="end" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="absolute inset-0 flex flex-col items-center justify-center rounded-3xl border border-white/15 bg-white/[0.04] p-7 text-center">
               <p className="text-6xl font-extrabold tracking-tight">{agree}<span className="text-white/40">/{CARDS.length}</span></p>
               <p className="mt-3 text-lg text-white/75">{agree >= 4 ? "We'd make a good team. Let's talk." : agree >= 2 ? "Some good arguments ahead of us." : "We'd disagree a lot. That's useful."}</p>
-              <div className="mt-6 flex gap-3">
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <button type="button" onClick={() => { setI(0); setAgree(0); setVerdict(null); x.set(0); }} className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold hover:border-white/60">Play again</button>
+                <ShareScore game="ship-or-kill" anchor="ship-or-kill" text={`I made the same call as Prabhat on ${agree} of ${CARDS.length} ship-or-kill decisions. Your turn:`} />
                 <a href="#contact" className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white">Argue with me</a>
               </div>
             </motion.div>
