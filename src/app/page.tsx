@@ -1,6 +1,7 @@
 import Link from "next/link";
 import TabTitle from "@/components/TabTitle";
 import NightTrain from "@/components/NightTrain";
+import Magnetic from "@/components/Magnetic";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
 import JsonLd from "@/components/JsonLd";
@@ -50,7 +51,7 @@ export default async function Home() {
             <a href="#story" className="hidden sm:inline">Story</a>
             <a href="#work" className="hidden sm:inline">Work</a>
             <Link href="/blog">Blog</Link>
-            <a href="#contact" className="rounded-full border border-white px-4 py-1.5">Say hi</a>
+            <Magnetic strength={0.25}><a href="#contact" className="block rounded-full border border-white px-4 py-1.5">Say hi</a></Magnetic>
             <NightTrain />
           </nav>
         </div>
@@ -279,8 +280,8 @@ export default async function Home() {
           </Reveal>
           <Reveal delay={0.1}>
             <div className="mt-12 flex flex-wrap justify-center gap-3">
-              <a href={`mailto:${c.email}`} className="rounded-full bg-white px-7 py-4 font-semibold text-black transition hover:scale-105">{c.email}</a>
-              <a href={c.resumeUrl} target="_blank" className="rounded-full border border-white/30 px-7 py-4 font-semibold transition hover:bg-white/10">Résumé ↓</a>
+              <Magnetic><a href={`mailto:${c.email}`} className="block rounded-full bg-white px-7 py-4 font-semibold text-black transition hover:scale-105">{c.email}</a></Magnetic>
+              <Magnetic><a href={c.resumeUrl} target="_blank" className="block rounded-full border border-white/30 px-7 py-4 font-semibold transition hover:bg-white/10">Résumé ↓</a></Magnetic>
             </div>
           </Reveal>
           <Reveal delay={0.2}>
