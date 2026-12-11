@@ -31,7 +31,7 @@ export function Notebook() {
   const after = useTransform(scrollYProgress, [0.85, 1], [0, 1]);
 
   return (
-    <section id="notebook" className="mx-auto max-w-5xl px-5 py-[14vh] md:px-10">
+    <section id="notebook" className="mx-auto max-w-5xl px-5 py-[10vh] md:px-10">
       <p className="text-xs uppercase tracking-[0.35em] text-white/50">25 July 2020</p>
       <h2 className="mt-4 text-4xl font-extrabold leading-[0.95] tracking-[-0.03em] md:text-6xl">
         Four letters in the corner <span className="font-serif-i font-normal">of a notebook.</span>
@@ -83,7 +83,7 @@ export function GreyscaleLab() {
   ];
 
   return (
-    <section id="lab" className="mx-auto max-w-6xl px-5 py-[14vh] md:px-10">
+    <section id="lab" className="mx-auto max-w-6xl px-5 py-[10vh] md:px-10">
       <div
         aria-hidden
         className="pointer-events-none fixed inset-0 z-[9999] transition-[backdrop-filter] duration-1000"

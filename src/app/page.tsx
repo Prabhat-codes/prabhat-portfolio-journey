@@ -85,7 +85,7 @@ export default async function Home() {
       </section>
 
       {/* intro words */}
-      <section id="story" className="mx-auto max-w-5xl px-5 py-[18vh] md:px-10">
+      <section id="story" className="mx-auto max-w-5xl px-5 py-[9vh] md:px-10">
         <WordReveal text={c.about[0]} className="text-3xl font-semibold leading-[1.25] tracking-tight md:text-5xl" />
         <div className="mt-16 flex items-center gap-5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -111,7 +111,7 @@ export default async function Home() {
       </section>
 
       {/* second words */}
-      <section className="mx-auto max-w-5xl px-5 py-[14vh] md:px-10">
+      <section className="mx-auto max-w-5xl px-5 py-[10vh] md:px-10">
         <WordReveal text={c.about[1]} className="text-3xl font-semibold leading-[1.25] tracking-tight md:text-5xl" />
       </section>
 
@@ -219,7 +219,7 @@ export default async function Home() {
       <NorthStarGame />
 
       {/* leadership */}
-      <section className="mx-auto max-w-6xl px-5 py-[12vh] md:px-10">
+      <section className="mx-auto max-w-6xl px-5 py-[9vh] md:px-10">
         <Reveal>
           <h2 className="text-6xl font-extrabold leading-[0.9] tracking-[-0.04em] md:text-8xl">
             People <span className="font-serif-i font-normal">first</span>
@@ -242,7 +242,7 @@ export default async function Home() {
       </section>
 
       {/* trophy shelf */}
-      <section className="mx-auto max-w-6xl px-5 py-[12vh] md:px-10">
+      <section className="mx-auto max-w-6xl px-5 py-[9vh] md:px-10">
         <Reveal>
           <h2 className="mb-10 text-6xl font-extrabold leading-[0.9] tracking-[-0.04em] md:text-8xl">
             The <span className="font-serif-i grad-text font-normal">trophy shelf</span>
@@ -252,7 +252,7 @@ export default async function Home() {
       </section>
 
       {/* life */}
-      <section className="mx-auto max-w-6xl px-5 py-[12vh] md:px-10">
+      <section className="mx-auto max-w-6xl px-5 py-[9vh] md:px-10">
         <WordReveal text={c.about[2]} className="text-3xl font-semibold leading-[1.25] tracking-tight md:text-5xl" />
         <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-4">
           {c.life.map((l, i) => (
