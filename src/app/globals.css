@@ -65,3 +65,8 @@ body { background: var(--bg); color: var(--fg); font-family: var(--font-manrope)
 
 .no-scrollbar{scrollbar-width:none}
 .no-scrollbar::-webkit-scrollbar{display:none}
+
+/* Keyboard users: a skip link and clear focus rings */
+.skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 600; padding: .6rem 1rem; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: .85rem; transition: top .2s; }
+.skip-link:focus { top: 1rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
