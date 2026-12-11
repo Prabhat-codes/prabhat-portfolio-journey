@@ -70,3 +70,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--font-manrope)
 .skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 600; padding: .6rem 1rem; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: .85rem; transition: top .2s; }
 .skip-link:focus { top: 1rem; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Journey ticket: the stub tears off */
+.ticket-stub { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .7s cubic-bezier(.3,1.4,.5,1); }
+.ticket-stub.torn { transform: translate(26px, 14px) rotate(14deg); }

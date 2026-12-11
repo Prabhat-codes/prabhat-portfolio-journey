@@ -4,6 +4,7 @@ import NightTrain from "@/components/NightTrain";
 import Magnetic from "@/components/Magnetic";
 import JourneyMap from "@/components/JourneyMap";
 import ShipOrKill from "@/components/ShipOrKill";
+import Ticket from "@/components/Ticket";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
 import JsonLd from "@/components/JsonLd";
@@ -313,6 +314,7 @@ export default async function Home() {
               ))}
             </div>
           </Reveal>
+          <Ticket />
           <p className="mt-24 text-xs text-white/35">© {new Date().getFullYear()} {c.name} · {c.quote.text}</p>
         </div>
       </section>
