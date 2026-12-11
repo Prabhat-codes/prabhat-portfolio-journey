@@ -2,6 +2,7 @@ import Link from "next/link";
 import TabTitle from "@/components/TabTitle";
 import NightTrain from "@/components/NightTrain";
 import Magnetic from "@/components/Magnetic";
+import JourneyMap from "@/components/JourneyMap";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
 import JsonLd from "@/components/JsonLd";
@@ -97,6 +98,9 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* the route, drawn in Figma */}
+      <JourneyMap />
 
       {/* horizontal journey */}
       <Journey stops={stops} />
