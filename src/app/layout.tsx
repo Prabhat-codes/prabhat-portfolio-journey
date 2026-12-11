@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Tracker from "@/components/Tracker";
 import { themeScript, noscriptStyle } from "@/lib/headScripts";
+import MotionPrefs from "@/components/MotionPrefs";
 
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument" });
 const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
@@ -28,11 +29,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript dangerouslySetInnerHTML={{ __html: noscriptStyle }} />
       </head>
       <body>
+        <MotionPrefs>
         <a href="#top" className="skip-link">Skip to content</a>
         {children}
         <Tracker />
         <Analytics />
         <SpeedInsights />
+        </MotionPrefs>
       </body>
     </html>
   );
