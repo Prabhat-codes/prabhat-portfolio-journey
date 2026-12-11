@@ -196,8 +196,8 @@ export function ScrollHue() {
   const { scrollYProgress } = useScroll();
   const late = useTransform(scrollYProgress, [0, 1], [0, 1]);
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10" style={{ background: "#0c0a14" }}>
-      <div className="absolute inset-0" style={{ background: "radial-gradient(1200px 800px at 80% 0%, hsla(260,80%,40%,.22), transparent 60%), radial-gradient(900px 700px at 0% 100%, hsla(320,90%,55%,.14), transparent 60%)" }} />
+    <div className="pointer-events-none fixed inset-0 -z-10" style={{ background: "var(--bg)" }}>
+      <div className="hue-a absolute inset-0" style={{ background: "radial-gradient(1200px 800px at 80% 0%, hsla(260,80%,40%,.22), transparent 60%), radial-gradient(900px 700px at 0% 100%, hsla(320,90%,55%,.14), transparent 60%)" }} />
       <motion.div className="absolute inset-0 will-change-[opacity]" style={{ opacity: late, background: "radial-gradient(1200px 800px at 80% 0%, hsla(340,80%,40%,.22), transparent 60%), radial-gradient(900px 700px at 0% 100%, hsla(40,90%,55%,.14), transparent 60%)" }} />
     </div>
   );
@@ -221,7 +221,7 @@ export function CursorBlob() {
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none absolute left-1/2 top-[40%] h-[60vmax] w-[60vmax] rounded-full opacity-60 blur-[90px] will-change-transform"
+      className="cursor-blob pointer-events-none absolute left-1/2 top-[40%] h-[60vmax] w-[60vmax] rounded-full opacity-60 blur-[90px] will-change-transform"
       style={{ x: sx, y: sy, translateX: "-50%", translateY: "-50%", background: "conic-gradient(from 90deg, #ff7a45, #ff4f8b, #7b5cff, #ff7a45)" }}
     />
   );

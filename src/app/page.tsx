@@ -1,5 +1,6 @@
 import Link from "next/link";
 import TabTitle from "@/components/TabTitle";
+import NightTrain from "@/components/NightTrain";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
 import JsonLd from "@/components/JsonLd";
@@ -41,7 +42,7 @@ export default async function Home() {
       <ScrollHue />
 
       {/* nav */}
-      <header className="fixed inset-x-0 top-0 z-50 mix-blend-difference">
+      <header className="site-head fixed inset-x-0 top-0 z-50 mix-blend-difference">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 md:px-10">
           <a href="#" className="font-serif-i text-2xl text-white">P.N.</a>
           <nav className="flex items-center gap-5 text-sm text-white md:gap-8">
@@ -49,6 +50,7 @@ export default async function Home() {
             <a href="#work" className="hidden sm:inline">Work</a>
             <Link href="/blog">Blog</Link>
             <a href="#contact" className="rounded-full border border-white px-4 py-1.5">Say hi</a>
+            <NightTrain />
           </nav>
         </div>
       </header>
@@ -73,10 +75,12 @@ export default async function Home() {
             </p>
           </div>
         </div>
-        <div className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.3em] text-white/50">
-          Scroll
-          <span className="scroll-cue block h-8 w-[1px] bg-white/60" />
-        </div>
+        <a href="#story" aria-label="Scroll to the story" className="absolute bottom-24 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-white/50 md:bottom-8">
+          <span className="hidden md:block">Scroll</span>
+          <span className="scroll-cue grid h-10 w-10 place-items-center rounded-full border border-white/30 text-white/80">
+            <Icon name="down" size={18} />
+          </span>
+        </a>
       </section>
 
       {/* intro words */}
@@ -126,7 +130,7 @@ export default async function Home() {
           <StackCard key={cs.slug} index={i} total={c.caseStudies.length}>
             <article
               className="noise relative grid min-h-[72svh] overflow-hidden rounded-[32px] border border-white/10 p-7 md:grid-cols-[1.1fr_1fr] md:gap-12 md:p-14"
-              style={{ background: ["linear-gradient(135deg,#2b1747,#120e1c)", "linear-gradient(135deg,#47172e,#120e1c)", "linear-gradient(135deg,#173847,#120e1c)", "linear-gradient(135deg,#473017,#120e1c)"][i % 4] }}
+              style={{ background: ["linear-gradient(135deg,color-mix(in oklab,#2b1747 var(--tint),var(--deep)),var(--deep))", "linear-gradient(135deg,color-mix(in oklab,#47172e var(--tint),var(--deep)),var(--deep))", "linear-gradient(135deg,color-mix(in oklab,#173847 var(--tint),var(--deep)),var(--deep))", "linear-gradient(135deg,color-mix(in oklab,#473017 var(--tint),var(--deep)),var(--deep))"][i % 4] }}
             >
               <div className="flex flex-col justify-between gap-8">
                 <div>
@@ -190,7 +194,7 @@ export default async function Home() {
                     <img src={b.image} alt={`Screenshot of ${b.name}`} loading="lazy" className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105" />
                   </div>
                 ) : (
-                  <div className="grid aspect-[16/9] place-items-center bg-gradient-to-br from-[#2b1747] to-[#120e1c] text-[var(--accent)]"><Icon name="lock" size={36} /></div>
+                  <div className="grid aspect-[16/9] place-items-center bg-gradient-to-br from-[color-mix(in_oklab,#2b1747_var(--tint),var(--deep))] to-[var(--deep)] text-[var(--accent)]"><Icon name="lock" size={36} /></div>
                 )}
                 <div className="flex flex-1 flex-col p-6">
                 <div className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#ff7a45] to-[#ff4f8b] transition-transform duration-500 group-hover:scale-x-100" />
