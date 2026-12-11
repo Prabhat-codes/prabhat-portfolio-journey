@@ -11,7 +11,7 @@ import { BigStat, CursorBlob, Journey, ScrollHue, StackCard, WordReveal, type St
 import Shelf from "@/components/Shelf";
 import Icon from "@/components/Icon";
 import BuildPopup from "@/components/BuildPopup";
-import { GreyscaleLab, Notebook, RoadmapGame } from "@/components/Lab";
+import { GreyscaleLab, NorthStarGame, Notebook, RoadmapGame } from "@/components/Lab";
 import { Preloader } from "@/components/Cinema";
 import PMCursor from "@/components/PMCursor";
 
@@ -216,6 +216,7 @@ export default async function Home() {
       </section>
 
       <RoadmapGame />
+      <NorthStarGame />
 
       {/* leadership */}
       <section className="mx-auto max-w-6xl px-5 py-[12vh] md:px-10">

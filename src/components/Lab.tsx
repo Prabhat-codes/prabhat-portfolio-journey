@@ -173,7 +173,7 @@ export function RoadmapGame() {
   const verdict = score >= best ? "Ship it. That's exactly what I'd do." : score >= best - 2 ? "Close. A solid roadmap." : "Bold. Let's argue about it over coffee.";
 
   return (
-    <section id="game" className="mx-auto max-w-6xl px-5 py-[14vh] md:px-10">
+    <section id="game" className="mx-auto max-w-6xl px-5 pb-[4vh] pt-[10vh] md:px-10">
       <p className="text-xs uppercase tracking-[0.35em] text-white/50">Your turn · 60 seconds</p>
       <h2 className="mt-4 text-5xl font-extrabold leading-[0.9] tracking-[-0.04em] md:text-8xl">
         You&apos;re the <span className="font-serif-i grad-text font-normal">PM now.</span>
@@ -240,6 +240,110 @@ export function RoadmapGame() {
             </button>
           </>
         )}
+      </div>
+    </section>
+  );
+}
+
+/* ── Pick the north star ─────────────────────────────────
+   One card per build: which single number would you watch?
+   Answers are Prabhat's own reasoning, not reported results. */
+const STARS = [
+  { build: "Bhasadd", what: "A party card game's website", options: ["Page views", "Cards generated per visitor", "Instagram followers"], pick: 1, why: "A generated card means a group is actually playing tonight. Views only mean they looked." },
+  { build: "XLRI Campus View", what: "A 3D map of campus", options: ["Times the map is opened", "Admin edits per week", "Places found per session"], pick: 2, why: "The job is \"help me find LH-3\". If they find it, the map worked. Opens alone don't say that." },
+  { build: "Campus Quest", what: "Orientation as a game", options: ["Missions finished in week one", "Sign-ups", "Leaderboard views"], pick: 0, why: "Orientation only works if freshers finish before classes start. Sign-ups are cheap." },
+  { build: "Brain Tickle", what: "A five-question daily quiz", options: ["Questions in the bank", "Day-7 return rate", "Daily visitors"], pick: 1, why: "A daily quiz lives or dies on habit. Coming back a week later is the habit." },
+];
+
+export function NorthStarGame() {
+  const [i, setI] = useState(0);
+  const [chosen, setChosen] = useState<number | null>(null);
+  const [score, setScore] = useState(0);
+  const finished = i >= STARS.length;
+  const q = STARS[Math.min(i, STARS.length - 1)];
+
+  const choose = (k: number) => {
+    if (chosen !== null) return;
+    setChosen(k);
+    if (k === q.pick) setScore((s) => s + 1);
+  };
+  const next = () => {
+    const n = i + 1;
+    setI(n); setChosen(null);
+    if (n >= STARS.length) track("North star game played", { score });
+  };
+  const restart = () => { setI(0); setChosen(null); setScore(0); };
+
+  return (
+    <section id="north-star" className="mx-auto max-w-6xl px-5 py-[10vh] md:px-10">
+      <p className="text-xs uppercase tracking-[0.35em] text-white/50">Round two · one number each</p>
+      <h2 className="mt-4 text-5xl font-extrabold leading-[0.9] tracking-[-0.04em] md:text-7xl">
+        Pick the <span className="font-serif-i grad-text font-normal">north star.</span>
+      </h2>
+      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">Four things I built. Each gets one number to watch. Which would you pick?</p>
+
+      <div className="mt-8 flex gap-2">
+        {STARS.map((s, k) => (
+          <span key={s.build} className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${k < i || finished ? "bg-[var(--accent)]" : k === i ? "bg-white/60" : "bg-white/10"}`} />
+        ))}
+      </div>
+
+      <div className="relative mt-6">
+        <AnimatePresence mode="wait">
+          {!finished ? (
+            <motion.div
+              key={q.build}
+              initial={{ opacity: 0, x: 40, rotate: 1.5 }}
+              animate={{ opacity: 1, x: 0, rotate: 0 }}
+              exit={{ opacity: 0, x: -40, rotate: -1.5 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:p-8"
+            >
+              <p className="font-mono text-xs uppercase tracking-widest text-white/40">{String(i + 1).padStart(2, "0")} / {String(STARS.length).padStart(2, "0")} · {q.what}</p>
+              <h3 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">{q.build}</h3>
+              <div className="mt-6 grid gap-3 md:grid-cols-3">
+                {q.options.map((o, k) => {
+                  const right = chosen !== null && k === q.pick;
+                  const wrong = chosen === k && k !== q.pick;
+                  return (
+                    <motion.button
+                      key={o}
+                      type="button"
+                      onClick={() => choose(k)}
+                      whileHover={chosen === null ? { y: -3 } : undefined}
+                      whileTap={chosen === null ? { scale: 0.97 } : undefined}
+                      animate={wrong ? { x: [0, -8, 8, -5, 5, 0] } : {}}
+                      className={`rounded-2xl border px-4 py-4 text-left text-base font-medium transition-colors ${right ? "border-[var(--accent)] bg-[var(--accent)] text-white" : wrong ? "border-white/30 bg-white/10 text-white/60 line-through" : chosen !== null ? "border-white/10 text-white/40" : "border-white/15 hover:border-white/50"}`}
+                    >
+                      {o}
+                    </motion.button>
+                  );
+                })}
+              </div>
+              <AnimatePresence>
+                {chosen !== null && (
+                  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                    <p className="max-w-2xl text-white/75"><b className="text-white">{chosen === q.pick ? "Same pick as mine." : "I'd go the other way."}</b> {q.why}</p>
+                    <button type="button" onClick={next} className="shrink-0 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black transition hover:scale-105">
+                      {i === STARS.length - 1 ? "See my score" : "Next build →"}
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          ) : (
+            <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 text-center md:p-12">
+              <p className="font-serif-i grad-text text-7xl md:text-8xl">{score}/{STARS.length}</p>
+              <p className="mx-auto mt-4 max-w-md text-lg text-white/75">
+                {score === STARS.length ? "We'd agree in every roadmap review. Let's talk." : score >= 2 ? "Good instincts. The ones we disagree on make the best conversations." : "Different calls from mine. Tell me why over coffee."}
+              </p>
+              <div className="mt-6 flex justify-center gap-3">
+                <button type="button" onClick={restart} className="rounded-full border border-white/20 px-5 py-2.5 text-sm transition hover:border-white">Play again</button>
+                <a href="#contact" className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black transition hover:scale-105">Argue with me</a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );
