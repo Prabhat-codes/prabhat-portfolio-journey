@@ -92,3 +92,9 @@ body { background: var(--bg); color: var(--fg); font-family: var(--font-manrope)
   img { max-width: 100% !important; }
   @page { margin: 14mm; }
 }
+
+/* Touch screens: invisible 44px tap areas on small header controls (looks unchanged) */
+@media (pointer: coarse) {
+  header a, header button { position: relative; }
+  header a::before, header button::before { content: ""; position: absolute; inset: -6px -4px; min-height: 44px; }
+}

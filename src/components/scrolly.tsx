@@ -99,14 +99,16 @@ function JourneySwipe({ stops }: { stops: Stop[] }) {
       >
         {stops.map((s, i) => <StopCard key={s.year + s.place} s={s} i={i} />)}
       </div>
-      <div className="mt-5 flex justify-center gap-2" role="tablist" aria-label="Journey stops">
+      <div className="mt-3 flex justify-center" role="tablist" aria-label="Journey stops">
         {stops.map((s, i) => (
           <button
             key={s.place}
             onClick={() => go(i)}
             aria-label={`Go to ${s.year} ${s.place}`}
-            className={`h-2 rounded-full transition-all ${i === active ? "w-6 bg-[var(--accent)]" : "w-2 bg-white/25"}`}
-          />
+            className="flex h-11 items-center justify-center px-[7px]"
+          >
+            <span className={`block h-2 rounded-full transition-all ${i === active ? "w-6 bg-[var(--accent)]" : "w-2 bg-white/25"}`} />
+          </button>
         ))}
       </div>
     </section>
