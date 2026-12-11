@@ -276,12 +276,24 @@ export default async function Home() {
             </div>
           </Reveal>
           <Reveal delay={0.2}>
-            <div className="mt-10 flex flex-wrap justify-center gap-6 text-sm text-white/60">
-              <a href={`tel:${c.phone.replace(/\s/g, "")}`} className="hover:text-white">{c.phone}</a>
-              {c.links.filter((l) => !l.href.startsWith("mailto")).map((l) => (
-                <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="hover:text-white">{l.label} ↗</a>
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              {[
+                ...c.links.filter((l) => !l.href.startsWith("mailto")).map((l) => ({ label: l.label, href: l.href, icon: l.label.toLowerCase().includes("git") ? "github" : "linkedin", ext: true })),
+                { label: `Call ${c.phone}`, href: `tel:${c.phone.replace(/\s/g, "")}`, icon: "phone", ext: false },
+                { label: "Blog", href: "/blog", icon: "blog", ext: false },
+              ].map((l) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  target={l.ext ? "_blank" : undefined}
+                  rel={l.ext ? "noreferrer" : undefined}
+                  aria-label={l.label}
+                  title={l.label}
+                  className="grid h-14 w-14 place-items-center rounded-full border border-white/20 text-white/75 transition hover:-translate-y-1 hover:border-white hover:bg-white hover:text-black"
+                >
+                  <Icon name={l.icon} size={24} />
+                </a>
               ))}
-              <Link href="/blog" className="hover:text-white">Blog →</Link>
             </div>
           </Reveal>
           <p className="mt-24 text-xs text-white/35">© {new Date().getFullYear()} {c.name} · {c.quote.text}</p>

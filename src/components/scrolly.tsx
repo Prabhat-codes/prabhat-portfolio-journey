@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Icon from "@/components/Icon";
 
@@ -190,34 +190,39 @@ export function BigStat({ value, label, detail }: { value: string; label: string
 }
 
 /* ── Background colour that shifts as you scroll ──────── */
+// Two fixed layers cross-fade with scroll. Only opacity changes, so the
+// browser never re-renders React or repaints a giant gradient per frame.
 export function ScrollHue() {
   const { scrollYProgress } = useScroll();
-  const [p, setP] = useState(0);
-  useMotionValueEvent(scrollYProgress, "change", (v) => setP(v));
-  const hue = 260 + p * 80;
+  const late = useTransform(scrollYProgress, [0, 1], [0, 1]);
   return (
-    <div
-      className="pointer-events-none fixed inset-0 -z-10 transition-colors duration-300"
-      style={{ background: `radial-gradient(1200px 800px at 80% 0%, hsla(${hue},80%,40%,.22), transparent 60%), radial-gradient(900px 700px at 0% 100%, hsla(${hue + 60},90%,55%,.14), transparent 60%), #0c0a14` }}
-    />
+    <div className="pointer-events-none fixed inset-0 -z-10" style={{ background: "#0c0a14" }}>
+      <div className="absolute inset-0" style={{ background: "radial-gradient(1200px 800px at 80% 0%, hsla(260,80%,40%,.22), transparent 60%), radial-gradient(900px 700px at 0% 100%, hsla(320,90%,55%,.14), transparent 60%)" }} />
+      <motion.div className="absolute inset-0 will-change-[opacity]" style={{ opacity: late, background: "radial-gradient(1200px 800px at 80% 0%, hsla(340,80%,40%,.22), transparent 60%), radial-gradient(900px 700px at 0% 100%, hsla(40,90%,55%,.14), transparent 60%)" }} />
+    </div>
   );
 }
 
 /* ── Hero blob that follows the cursor ────────────────── */
+// Moves with transforms driven by motion values (no React state per move).
 export function CursorBlob() {
-  const [pos, setPos] = useState({ x: 50, y: 40 });
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 30, damping: 20 });
+  const sy = useSpring(y, { stiffness: 30, damping: 20 });
   useEffect(() => {
-    const on = (e: PointerEvent) => setPos({ x: (e.clientX / window.innerWidth) * 100, y: (e.clientY / window.innerHeight) * 100 });
-    window.addEventListener("pointermove", on);
+    const on = (e: PointerEvent) => {
+      x.set(e.clientX - window.innerWidth / 2);
+      y.set(e.clientY - window.innerHeight * 0.4);
+    };
+    window.addEventListener("pointermove", on, { passive: true });
     return () => window.removeEventListener("pointermove", on);
-  }, []);
+  }, [x, y]);
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none absolute h-[60vmax] w-[60vmax] rounded-full opacity-60 blur-[90px]"
-      animate={{ left: `${pos.x}%`, top: `${pos.y}%` }}
-      transition={{ type: "spring", stiffness: 30, damping: 20 }}
-      style={{ translateX: "-50%", translateY: "-50%", background: "conic-gradient(from 90deg, #ff7a45, #ff4f8b, #7b5cff, #ff7a45)" }}
+      className="pointer-events-none absolute left-1/2 top-[40%] h-[60vmax] w-[60vmax] rounded-full opacity-60 blur-[90px] will-change-transform"
+      style={{ x: sx, y: sy, translateX: "-50%", translateY: "-50%", background: "conic-gradient(from 90deg, #ff7a45, #ff4f8b, #7b5cff, #ff7a45)" }}
     />
   );
 }
