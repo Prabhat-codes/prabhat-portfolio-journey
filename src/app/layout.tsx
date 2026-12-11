@@ -4,7 +4,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Tracker from "@/components/Tracker";
-import { themeScript } from "@/components/ThemeSwitch";
+import { themeScript } from "@/lib/headScripts";
 
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument" });
 const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
