@@ -38,7 +38,7 @@ export default async function Home() {
 
   return (
     <main id="top" className="relative overflow-x-clip">
-      <TabTitle titles={{ top: "Prabhat · Stop 00", story: "The story so far", work: "The work · Prabhat", contact: "Next stop: you" }} away={"The story's not over…"} />
+      <TabTitle titles={{ top: "Prabhat · Stop 00", story: "The story so far", work: "The work · Prabhat", contact: "Next stop: you" }} away={"The story's not over…"} awayIcon={'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="16" fill="#ff7a45"/><path d="M20 8a9 9 0 1 0 4 15a8 8 0 0 1-4-15z" fill="#fff"/></svg>'} />
       <JsonLd content={c} />
       <QuickView position="bottom-left" name={c.name} avatar={c.avatar} headline={c.headline} heroStats={c.heroStats} email={c.email} resumeUrl={c.resumeUrl} links={c.links} openTo={c.openTo} location={c.location} />
       <Extras email={c.email} resumeUrl={c.resumeUrl} />
