@@ -12,7 +12,8 @@ import Shelf from "@/components/Shelf";
 import Icon from "@/components/Icon";
 import BuildPopup from "@/components/BuildPopup";
 import { GreyscaleLab, Notebook, RoadmapGame } from "@/components/Lab";
-import { Cursor, Preloader } from "@/components/Cinema";
+import { Preloader } from "@/components/Cinema";
+import PMCursor from "@/components/PMCursor";
 
 export const revalidate = 60;
 
@@ -38,7 +39,7 @@ export default async function Home() {
       <Extras email={c.email} />
       <AskBot content={c} />
       <Preloader />
-      <Cursor />
+      <PMCursor />
       <ScrollHue />
 
       {/* nav */}
