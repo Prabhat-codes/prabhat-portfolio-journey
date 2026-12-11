@@ -3,6 +3,7 @@ import TabTitle from "@/components/TabTitle";
 import NightTrain from "@/components/NightTrain";
 import Magnetic from "@/components/Magnetic";
 import JourneyMap from "@/components/JourneyMap";
+import ShipOrKill from "@/components/ShipOrKill";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
 import JsonLd from "@/components/JsonLd";
@@ -222,6 +223,7 @@ export default async function Home() {
 
       <RoadmapGame />
       <NorthStarGame />
+      <ShipOrKill />
 
       {/* leadership */}
       <section className="mx-auto max-w-6xl px-5 py-[9vh] md:px-10">
