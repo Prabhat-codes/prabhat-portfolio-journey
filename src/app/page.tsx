@@ -6,6 +6,7 @@ import JourneyMap from "@/components/JourneyMap";
 import ShipOrKill from "@/components/ShipOrKill";
 import Ticket from "@/components/Ticket";
 import LocalTime from "@/components/LocalTime";
+import BackToTop from "@/components/BackToTop";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
 import JsonLd from "@/components/JsonLd";
@@ -44,6 +45,7 @@ export default async function Home() {
       <QuickView position="bottom-left" name={c.name} avatar={c.avatar} headline={c.headline} heroStats={c.heroStats} email={c.email} resumeUrl={c.resumeUrl} links={c.links} openTo={c.openTo} location={c.location} />
       <Extras email={c.email} resumeUrl={c.resumeUrl} />
       <SelectShare name={c.name} />
+      <BackToTop />
       <AskBot content={c} />
       <Preloader />
       <PMCursor />
