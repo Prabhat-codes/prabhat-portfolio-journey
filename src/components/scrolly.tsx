@@ -43,9 +43,38 @@ function useIsDesktop() {
 /* ── Journey: pinned sideways scroll on laptop, swipeable row on phone ── */
 export type Stop = { year: string; place: string; title: string; body: string; color: string; icon: string };
 
+
+const stopSlug = (s: Stop) => "stop-" + s.place.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+/** Index of the stop named in the URL hash (#stop-xlri-jamshedpur), or -1. */
+function hashStop(stops: Stop[]) {
+  if (typeof location === "undefined" || !location.hash.startsWith("#stop-")) return -1;
+  return stops.findIndex((s) => stopSlug(s) === location.hash.slice(1));
+}
+
+function CopyStopLink({ s }: { s: Stop }) {
+  const [done, setDone] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(`${location.origin}/#${stopSlug(s)}`);
+          setDone(true);
+          setTimeout(() => setDone(false), 1600);
+        } catch {}
+      }}
+      className="mt-4 inline-flex min-h-[44px] items-center font-mono text-[11px] uppercase tracking-[0.2em] text-white/60 transition hover:text-white"
+    >
+      {done ? "Link copied" : "Copy link to this stop"}
+    </button>
+  );
+}
+
 function StopCard({ s, i }: { s: Stop; i: number }) {
   return (
     <article
+      data-stop={stopSlug(s)}
       className="relative flex h-[440px] w-[80vw] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[28px] p-7 sm:w-[400px] md:h-[60vh] md:min-h-[420px] md:w-[460px] md:p-10"
       style={{ background: `linear-gradient(160deg, ${s.color}, #120f1d 78%)` }}
     >
@@ -60,6 +89,7 @@ function StopCard({ s, i }: { s: Stop; i: number }) {
         <p className="mt-4 text-xs uppercase tracking-[0.2em] text-white/60">{s.place}</p>
         <h3 className="mt-2 text-2xl font-semibold leading-tight md:text-3xl">{s.title}</h3>
         <p className="mt-3 text-[15px] leading-relaxed text-white/70">{s.body}</p>
+        <CopyStopLink s={s} />
       </div>
     </article>
   );
@@ -85,6 +115,16 @@ function JourneySwipe({ stops }: { stops: Stop[] }) {
     const card = el?.children[i] as HTMLElement | undefined;
     if (el && card) el.scrollTo({ left: card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2, behavior: "smooth" });
   };
+  useEffect(() => {
+    const i = hashStop(stops);
+    if (i < 0) return;
+    const t = setTimeout(() => {
+      row.current?.closest("section")?.scrollIntoView({ block: "start" });
+      go(i);
+    }, 400);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <section className="py-16">
       <div className="mb-6 flex items-end justify-between px-5">
@@ -132,6 +172,13 @@ function JourneyPinned({ stops }: { stops: Stop[] }) {
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, []);
+
+  useEffect(() => {
+    const i = hashStop(stops);
+    if (i < 0 || !dist || !ref.current) return;
+    const top = ref.current.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + dist * (i / Math.max(1, stops.length - 1)), behavior: "instant" });
+  }, [dist, stops]);
 
   return (
     <div ref={ref} className="relative" style={{ height: `calc(100vh + ${dist}px)` }}>
