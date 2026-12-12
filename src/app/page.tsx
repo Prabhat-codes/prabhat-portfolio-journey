@@ -5,6 +5,7 @@ import Magnetic from "@/components/Magnetic";
 import JourneyMap from "@/components/JourneyMap";
 import ShipOrKill from "@/components/ShipOrKill";
 import Ticket from "@/components/Ticket";
+import LocalTime from "@/components/LocalTime";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
 import JsonLd from "@/components/JsonLd";
@@ -286,6 +287,7 @@ export default async function Home() {
             <h2 className="mt-6 text-[14vw] font-extrabold leading-[0.85] tracking-[-0.05em] md:text-[10vw]">
               Write the <span className="font-serif-i grad-text font-normal">next chapter</span> with me.
             </h2>
+            <LocalTime className="mt-6 text-sm text-white/60" />
           </Reveal>
           <Reveal delay={0.1}>
             <div className="mt-12 flex flex-wrap justify-center gap-3">
