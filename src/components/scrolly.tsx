@@ -173,6 +173,24 @@ function JourneyPinned({ stops }: { stops: Stop[] }) {
     return () => window.removeEventListener("resize", measure);
   }, []);
 
+  // Left/right arrows step one stop at a time while the pinned journey fills the screen.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const t = e.target;
+      if ((t instanceof Element && t.closest("input, textarea, select, [contenteditable]")) || !ref.current || !dist) return;
+      const r = ref.current.getBoundingClientRect();
+      if (r.top > 1 || r.bottom < window.innerHeight - 1) return;
+      e.preventDefault();
+      const step = dist / Math.max(1, stops.length - 1);
+      const now = Math.round(-r.top / step);
+      const next = Math.min(stops.length - 1, Math.max(0, now + (e.key === "ArrowRight" ? 1 : -1)));
+      window.scrollTo({ top: r.top + window.scrollY + next * step, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [dist, stops.length]);
+
   useEffect(() => {
     const i = hashStop(stops);
     if (i < 0 || !dist || !ref.current) return;
@@ -185,7 +203,7 @@ function JourneyPinned({ stops }: { stops: Stop[] }) {
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
         <div className="mx-auto mb-12 flex w-full max-w-7xl items-end justify-between px-10">
           <h2 className="font-serif-i text-7xl leading-none">The route so far</h2>
-          <p className="max-w-xs text-sm text-white/50">Keep scrolling. Each stop changed what I wanted to build next.</p>
+          <p className="max-w-xs text-sm text-white/50">Keep scrolling (or use ← →). Each stop changed what I wanted to build next.</p>
         </div>
         <motion.div ref={track} style={{ x }} className="flex gap-8 pl-10 pr-[20vw]">
           {stops.map((s, i) => <StopCard key={s.year + s.place} s={s} i={i} />)}
