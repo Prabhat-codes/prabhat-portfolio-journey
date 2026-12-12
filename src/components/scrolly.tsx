@@ -89,7 +89,13 @@ function StopCard({ s, i }: { s: Stop; i: number }) {
         <p className="mt-4 text-xs uppercase tracking-[0.2em] text-white/60">{s.place}</p>
         <h3 className="mt-2 text-2xl font-semibold leading-tight md:text-3xl">{s.title}</h3>
         <p className="mt-3 text-[15px] leading-relaxed text-white/70">{s.body}</p>
-        <CopyStopLink s={s} />
+        {s.place.startsWith("Your company") ? (
+          <a href="#contact" className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-white px-5 text-sm font-semibold text-black transition hover:scale-105">
+            Make this stop yours →
+          </a>
+        ) : (
+          <CopyStopLink s={s} />
+        )}
       </div>
     </article>
   );
