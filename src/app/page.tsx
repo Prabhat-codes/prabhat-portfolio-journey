@@ -18,7 +18,7 @@ import { BigStat, CursorBlob, Journey, ScrollHue, StackCard, WordReveal, type St
 import Shelf from "@/components/Shelf";
 import Icon from "@/components/Icon";
 import BuildPopup from "@/components/BuildPopup";
-import { GreyscaleLab, NorthStarGame, Notebook, RoadmapGame } from "@/components/Lab";
+import { GreyscaleLab, NorthStarGame, RoadmapGame } from "@/components/Lab";
 import { Preloader } from "@/components/Cinema";
 import PMCursor from "@/components/PMCursor";
 
@@ -126,8 +126,6 @@ export default async function Home() {
       <section className="mx-auto max-w-5xl px-5 py-[10vh] md:px-10">
         <WordReveal text={c.about[1]} className="text-3xl font-semibold leading-[1.25] tracking-tight md:text-5xl" />
       </section>
-
-      <Notebook />
 
       {/* case studies stacked */}
       <section id="work" className="relative">

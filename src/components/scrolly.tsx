@@ -75,7 +75,7 @@ function StopCard({ s, i }: { s: Stop; i: number }) {
   return (
     <article
       data-stop={stopSlug(s)}
-      className="relative flex h-[440px] w-[80vw] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[28px] p-7 sm:w-[400px] md:h-[60vh] md:min-h-[420px] md:w-[460px] md:p-10"
+      className="on-dark relative flex h-[440px] w-[80vw] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[28px] p-7 sm:w-[400px] md:h-[60vh] md:min-h-[420px] md:w-[460px] md:p-10"
       style={{ background: `linear-gradient(160deg, ${s.color}, #120f1d 78%)` }}
     >
       <div className="flex items-start justify-between">
@@ -254,7 +254,7 @@ export function BigStat({ value, label, detail }: { value: string; label: string
   return (
     <div ref={ref} className="flex min-h-[80svh] items-center justify-center px-5">
       <motion.div style={{ scale, opacity, y }} className="text-center">
-        <p className="bg-gradient-to-b from-white to-white/30 bg-clip-text text-[26vw] font-bold leading-[0.85] tracking-[-0.06em] text-transparent md:text-[18vw]">{value}</p>
+        <p className="bg-gradient-to-b from-white to-white/30 bg-clip-text pb-[0.14em] text-[26vw] font-bold leading-[0.85] tracking-[-0.06em] text-transparent md:text-[18vw]">{value}</p>
         <p className="font-serif-i mt-4 text-3xl md:text-5xl">{label}</p>
         {detail && <p className="mt-3 text-sm uppercase tracking-[0.2em] text-white/45">{detail}</p>}
       </motion.div>
